@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Payment System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-traffic-light"></i>
+                <span>Traffic Payment System</span>
+            </div>
+        </header>
+        
+        <!-- Home Page -->
+        <div id="home-page" class="page active">
+            <div class="card">
+                <h2>Pay Your Traffic Fine Online</h2>
+                <p>Enter your unique traffic code to view and pay your fine</p>
+                
+                <div class="form-group">
+                    <label for="traffic-code">Traffic Code</label>
+                    <input type="text" id="traffic-code" placeholder="Enter your traffic code">
+                </div>
+                
+                <button onclick="viewOffense()">View Offense</button>
+                
+                <div class="nav-buttons">
+                    <button onclick="showPage('admin-login-page')" style="background: #6c757d;">
+                        <i class="fas fa-user-shield"></i> Admin Login
+                    </button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>How it works</h3>
+                <ol style="padding-left: 20px; margin-top: 10px;">
+                    <li>Enter your traffic code</li>
+                    <li>Review your offense details</li>
+                    <li>Provide your contact information</li>
+                    <li>Confirm and proceed to payment</li>
+                    <li>Enter your card details</li>
+                    <li>Receive payment confirmation via email/SMS</li>
+                </ol>
+            </div>
+        </div>
+        
+        <!-- Offense Details Page -->
+        <div id="offense-page" class="page">
+            <div class="card">
+                <h2>Offense Details</h2>
+                
+                <div class="offense-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Name</div>
+                        <div class="detail-value" id="offender-name">John Doe</div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">Traffic Code</div>
+                        <div class="detail-value" id="offense-code">TC-789456</div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">Offense</div>
+                        <div class="detail-value" id="offense-type">Speeding - 75Km/h in a 50mph zone</div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">Fine Amount</div>
+                        <div class="detail-value" id="fine-amount">$150.00</div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">Issuing Officer</div>
+                        <div class="detail-value" id="officer-name">Officer James Wilson</div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">Location</div>
+                        <div class="detail-value" id="offense-location">Main Street & 5th Avenue</div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">Date & Time</div>
+                        <div class="detail-value" id="offense-date">June 15, 2023 at 14:30</div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">Vehicle</div>
+                        <div class="detail-value" id="vehicle-details">Toyota Camry (ABC-1234)</div>
+                    </div>
+                </div>
+                
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p>Please provide your email and/or phone number to receive payment confirmation</p>
+                    
+                    <div class="form-group">
+                        <label for="user-email">Email Address</label>
+                        <input type="email" id="user-email" placeholder="Your email address">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="user-phone">Phone Number</label>
+                        <input type="tel" id="user-phone" placeholder="Your phone number">
+                    </div>
+                </div>
+                
+                <button class="payment-btn" onclick="validateContactInfo()">Confirm & Pay Now</button>
+                
+                <div class="nav-buttons">
+                    <button onclick="showPage('home-page')">
+                        <i class="fas fa-arrow-left"></i> Back to Home
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Payment Page -->
+        <div id="payment-page" class="page">
+            <div class="card">
+                <h2>Payment Gateway</h2>
+                
+                <div class="payment-section">
+                    <div class="payment-form">
+                        <h3>Card Details</h3>
+                        
+                        <div class="form-group">
+                            <label for="card-name">Name on Card</label>
+                            <input type="text" id="card-name" placeholder="John Doe">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="card-number">Card Number</label>
+                            <input type="text" id="card-number" placeholder="1234 5678 9012 3456">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="expiry-date">Expiry Date</label>
+                            <input type="text" id="expiry-date" placeholder="MM/YY">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="123">
+                        </div>
+                    </div>
+                    
+                    <div class="payment-details">
+                        <h3>Payment Summary</h3>
+                        
+                        <div class="detail-item">
+                            <div class="detail-label">Offense</div>
+                            <div class="detail-value" id="pay-offense">Speeding</div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-label">Fine Amount</div>
+                            <div class="detail-value" id="pay-amount">$150.00</div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-label">Processing Fee</div>
+                            <div class="detail-value">$2.50</div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-label">Total</div>
+                            <div class="detail-value" style="font-weight: bold;">$152.50</div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-label">Contact Email</div>
+                            <div class="detail-value" id="contact-email">user@example.com</div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-label">Contact Phone</div>
+                            <div class="detail-value" id="contact-phone">+1234567890</div>
+                        </div>
+                        
+                        <button class="payment-btn" onclick="processPayment()">
+                            <i class="fas fa-lock"></i> Process Payment
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button onclick="showPage('offense-page')">
+                        <i class="fas fa-arrow-left"></i> Back to Details
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Payment Success Page -->
+        <div id="success-page" class="page">
+            <div class="card">
+                <div class="ticket">
+                    <i class="fas fa-check-circle"></i>
+                    <h2>Payment Successful!</h2>
+                    <p>Your traffic fine has been paid successfully</p>
+                    
+                    <div class="ticket-id">TICKET-#426789</div>
+                    
+                    <p>A receipt has been sent to your email address and phone</p>
+                    
+                    <div class="detail-item" style="margin-top: 20px;">
+                        <div class="detail-label">Sent to Email</div>
+                        <div class="detail-value" id="sent-email">user@example.com</div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">Sent to Phone</div>
+                        <div class="detail-value" id="sent-phone">+1234567890</div>
+                    </div>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button onclick="showPage('home-page')">
+                        <i class="fas fa-home"></i> Return to Home
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Payment Failed Page -->
+        <div id="failed-page" class="page">
+            <div class="card">
+                <div class="ticket" style="background: linear-gradient(135deg, #dc3545, #c82333);">
+                    <i class="fas fa-times-circle"></i>
+                    <h2>Payment Failed!</h2>
+                    <p>Your payment could not be processed</p>
+                    
+                    <div style="margin: 20px 0; padding: 15px; background: rgba(255, 255, 255, 0.2); border-radius: 8px;">
+                        <p>Please check your payment details and try again</p>
+                        <p>If the problem persists, contact your bank</p>
+                    </div>
+                    
+                    <p>We've sent a failure notification to your email</p>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button onclick="showPage('payment-page')">
+                        <i class="fas fa-arrow-left"></i> Try Payment Again
+                    </button>
+                    <button onclick="showPage('home-page')">
+                        <i class="fas fa-home"></i> Return to Home
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Admin Login Page -->
+        <div id="admin-login-page" class="page">
+            <div class="card">
+                <h2>Admin Login</h2>
+                
+                <div class="form-group">
+                    <label for="admin-username">Username</label>
+                    <input type="text" id="admin-username" placeholder="Admin username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="admin-password">Password</label>
+                    <input type="password" id="admin-password" placeholder="Admin password">
+                </div>
+                
+                <button onclick="adminLogin()">Login</button>
+                
+                <div class="nav-buttons">
+                    <button onclick="showPage('home-page')">
+                        <i class="fas fa-arrow-left"></i> Back to Home
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Admin Dashboard Page -->
+        <div id="admin-dashboard" class="page">
+            <div class="card">
+                <h2>Admin Dashboard</h2>
+                
+                <h3>Add New Offense</h3>
+                
+                <div class="admin-form">
+                    <div class="form-group">
+                        <label for="new-name">Offender Name</label>
+                        <input type="text" id="new-name" placeholder="Full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="new-code">Traffic Code</label>
+                        <input type="text" id="new-code" placeholder="Unique code">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="new-offense">Offense</label>
+                        <input type="text" id="new-offense" placeholder="Type of offense">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="new-amount">Fine Amount ($)</label>
+                        <input type="number" id="new-amount" placeholder="Amount">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="new-officer">Officer Name</label>
+                        <input type="text" id="new-officer" placeholder="Officer's name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="new-location">Location</label>
+                        <input type="text" id="new-location" placeholder="Location of offense">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="new-date">Date & Time</label>
+                        <input type="datetime-local" id="new-date">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="new-vehicle">Vehicle Details</label>
+                        <input type="text" id="new-vehicle" placeholder="Vehicle info">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="new-email">Offender Email</label>
+                        <input type="email" id="new-email" placeholder="Offender's email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="new-phone">Offender Phone</label>
+                        <input type="tel" id="new-phone" placeholder="Offender's phone">
+                    </div>
+                </div>
+                
+                <button onclick="addOffense()">Add Offense</button>
+                
+                <h3 style="margin-top: 30px;">Current Offenses</h3>
+                
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Name</th>
+                            <th>Offense</th>
+                            <th>Amount</th>
+                            <th>Contact</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="offenses-table">
+                        <tr>
+                            <td>TC-123456</td>
+                            <td>Jane Smith</td>
+                            <td>Red Light Violation</td>
+                            <td>$100.00</td>
+                            <td>jane@example.com</td>
+                            <td>
+                                <button style="padding: 5px 10px; background: #dc3545;" onclick="deleteOffense(this)">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>TC-789012</td>
+                            <td>Robert Johnson</td>
+                            <td>Illegal Parking</td>
+                            <td>$75.00</td>
+                            <td>robert@example.com</td>
+                            <td>
+                                <button style="padding: 5px 10px; background: #dc3545;" onclick="deleteOffense(this)">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="nav-buttons">
+                    <button onclick="adminLogout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; 2023 Traffic Payment System | Secure Online Payment Portal</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
